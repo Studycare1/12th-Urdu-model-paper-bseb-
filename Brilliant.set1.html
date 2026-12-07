@@ -7,65 +7,430 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--b:#0ea5e9;--bd:#0284c7;--ink:#0f172a;--g:#10b981;--r:#ef4444}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:'Poppins','Noto Nastaliq Urdu',sans-serif;background:radial-gradient(1100px 500px at 12% -8%,#bae6fd,transparent 60%),linear-gradient(180deg,#f0f9ff,#e0f2fe 40%,#f8fafc);padding-bottom:80px}
-.wrap{max-width:900px;margin:0 auto;padding:0 14px}
-.ur{font-family:'Noto Nastaliq Urdu',serif}
-.en{font-family:'Poppins',sans-serif;direction:ltr}
-.hidden{display:none!important}
-.glass{background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:0 10px 40px -12px rgba(14,165,233,.25)}
-.card{background:#fff;border:1px solid #e0f2fe;border-radius:20px;padding:20px}
-h1#main-title{font-size:2.4rem;margin:0;font-weight:800;background:linear-gradient(180deg,#38bdf8,#0ea5e9 55%,#0284c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;user-select:none;direction:ltr}
-.brand{font-weight:800;letter-spacing:4px;color:#0ea5e9b3;text-transform:uppercase;direction:ltr}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;color:#fff;border:1px solid #ffffff40;border-radius:16px;padding:.9rem 1.4rem;cursor:pointer;font-family:'Poppins',sans-serif;background:linear-gradient(180deg,#38bdf8,#0ea5e9 55%,#0284c7);box-shadow:0 1px 0 #0284c7,0 2px 0 #0369a1,0 3px 0 #075985,0 4px 0 #0c4a6e,0 10px 20px #0ea5e959;transition:transform .08s}
-.btn:active{transform:translateY(3px)}
-.btn:disabled{filter:grayscale(.3);cursor:not-allowed}
-.btn.g{background:linear-gradient(180deg,#34d399,#10b981 55%,#059669);box-shadow:0 1px 0 #059669,0 2px 0 #047857,0 3px 0 #065f46,0 4px 0 #064e3b,0 10px 20px #10b98159}
-.btn.l{color:#0ea5e9;background:linear-gradient(180deg,#fff,#e0f2fe);border-color:#bae6fd;box-shadow:0 3px 0 #38bdf8;padding:.5rem 1rem;font-size:.85rem}
-.full{width:100%;font-size:1.1rem}
-.info{background:linear-gradient(135deg,#e0f2fe,#bae6fd);border:1px solid #7dd3fc;border-radius:16px;padding:16px;margin-bottom:20px;font-size:.95rem;line-height:2}
-input#username{width:100%;padding:14px;border:2px solid #e2e8f0;border-radius:16px;font-size:1.1rem;margin:8px 0 18px;outline:none;direction:ltr;font-family:'Poppins'}
-input#username:focus{border-color:var(--b)}
-.consent{font-size:.8rem;color:#64748b;margin-bottom:14px;line-height:1.9}
-.top{position:sticky;top:0;z-index:40;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid #e2e8f0}
-.top .in{max-width:900px;margin:0 auto;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;direction:ltr;font-family:'Poppins'}
-.timer{font-weight:800;color:var(--b);background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:6px 14px;min-width:96px;text-align:center}
-.warn{color:var(--r);animation:p 1.2s infinite}@keyframes p{50%{opacity:.5}}
-.pb{height:6px;background:#e0f2fe;border-radius:9px;overflow:hidden;max-width:900px;margin:0 auto 6px}
-.pb div{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#0ea5e9);transition:width .3s}
-.q{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e0f2fe;border-radius:22px;padding:18px 22px 18px 16px;margin:14px 0;box-shadow:0 12px 28px #0ea5e90f;text-align:right}
-.q::before{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#38bdf8,#0284c7)}
-.qh{display:flex;gap:10px;align-items:flex-start;margin:0 8px 14px 0}
-.num{flex-shrink:0;min-width:2.4em;height:2.4em;padding:0 .5em;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.85rem;border-radius:13px;background:linear-gradient(180deg,#38bdf8,#0284c7);font-family:'Poppins'}
-.qt{font-size:1.2rem;line-height:2.3;font-weight:700;flex:1}
-.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:8px 0 8px 8px;border:1.6px solid #f1f5f9;border-radius:16px;background:#fff;cursor:pointer;transition:.15s;font-size:1.05rem;line-height:2}
-.opt:hover{border-color:#7dd3fc;background:#f0f9ff}
-.opt input{display:none}
-.lt{flex-shrink:0;width:2.1rem;height:2.1rem;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#46557a;background:#f0f9ff;border:1.6px solid #bae6fd;font-family:'Poppins'}
-.opt.sel{border-color:var(--b);background:#e0f2fe}.opt.sel .lt{background:var(--b);color:#fff;border-color:var(--b)}
-.opt.ok{background:#d1fae5!important;border-color:var(--g)!important}.opt.ok .lt{background:var(--g)!important;color:#fff!important;border-color:var(--g)!important}
-.opt.no{background:#fee2e2!important;border-color:var(--r)!important}.opt.no .lt{background:var(--r)!important;color:#fff!important;border-color:var(--r)!important}
-.tag{margin-right:auto;font-size:.7rem;font-weight:800;color:#fff;padding:3px 9px;border-radius:99px;font-family:'Poppins';direction:ltr}
-.opt.ok .tag{background:var(--g)}.opt.no .tag{background:var(--r)}
-.res{text-align:center}.res .big{font-size:3rem;font-weight:800;color:var(--b)}
-.chip{display:inline-block;padding:6px 14px;border-radius:12px;font-weight:700;font-size:.85rem;margin:4px;font-family:'Poppins'}
-.secb{margin-top:30px}
-.secb h2{display:inline-block;background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;border-radius:99px;padding:6px 22px;font-size:1rem;font-family:'Poppins'}
-.sq{line-height:2.4;font-size:1.1rem;margin:12px 0;padding-bottom:10px;border-bottom:1px dashed #bae6fd}
-.sq b.m{float:left;color:var(--b);font-family:'Poppins';font-size:.85rem}
-.sq .sub{margin:4px 22px 0 0}.sq .poem{margin:2px 22px;color:#334155}.sq .or{text-align:center;font-weight:800;color:#0284c7}
-.admin table{width:100%;border-collapse:collapse;font-size:.8rem;white-space:nowrap;direction:ltr;text-align:left;font-family:'Poppins'}
-.admin th{background:linear-gradient(180deg,#0ea5e9,#0284c7);color:#fff;padding:10px;text-transform:uppercase;font-size:.7rem}
-.admin td{padding:9px 10px;border-bottom:1px solid #f1f5f9}.admin tr.row:hover{background:#f0f9ff;cursor:pointer}
-.ov{position:fixed;inset:0;z-index:100;background:#0f172a99;display:flex;align-items:center;justify-content:center;padding:12px}
-.md{background:#fff;border-radius:24px;width:100%;max-width:850px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
-.md .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-weight:800;color:var(--b);direction:ltr;font-family:'Poppins'}
-.md .bd{padding:16px;overflow-y:auto;font-family:'Poppins';direction:ltr;font-size:.85rem}
-.kv{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:12px;line-height:1.8;word-break:break-all}
-.qr{padding:10px;border-radius:12px;border:1px solid #e2e8f0;margin:8px 0;direction:rtl;text-align:right;font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
-.qr.c{background:#ecfdf5;border-color:#a7f3d0}.qr.w{background:#fef2f2;border-color:#fecaca}
-@media(max-width:640px){h1#main-title{font-size:2rem}.qt{font-size:1.05rem}.opt{font-size:.98rem}}
+  :root{
+    --primary:#0ea5e9;
+    --primary-dark:#0284c7;
+    --bg:#f0f9ff;
+    --card:#ffffff;
+    --text:#0f172a;
+    --green:#10b981;
+    --red:#ef4444;
+    --slate:#64748b;
+    --border:#e0f2fe;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--text);
+    font-family:'Poppins', 'Noto Nastaliq Urdu', sans-serif;
+    background: radial-gradient(1200px 600px at 12% -10%, #bae6fd, transparent 60%), 
+                radial-gradient(900px 500px at 90% 10%, #e0f2fe, transparent 60%),
+                linear-gradient(180deg, #f8fafc, #f0f9ff);
+    padding-bottom: 80px;
+  }
+  .wrap{max-width: 900px; margin: 0 auto; padding: 0 16px;}
+  .ur{font-family:'Noto Nastaliq Urdu', serif; direction: rtl; text-align: right;}
+  .en{font-family:'Poppins', sans-serif; direction: ltr; text-align: left;}
+  .hidden{display: none !important;}
+
+  /* Glassmorphism & Cards */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.15);
+    padding: 24px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  }
+
+  /* Header */
+  h1#main-title{
+    font-size: 2.5rem;
+    margin: 0;
+    font-weight: 800;
+    background: linear-gradient(180deg, #38bdf8, #0ea5e9 55%, #0284c7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    user-select: none;
+    direction: ltr;
+    text-align: center;
+  }
+  .brand{
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: rgba(14, 165, 233, 0.7);
+    text-transform: uppercase;
+    direction: ltr;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 0.9rem 1.5rem;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #38bdf8, #0ea5e9 55%, #0284c7);
+    box-shadow: 0 4px 0 #0369a1, 0 10px 20px rgba(14,165,233,0.3);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #0369a1;
+  }
+  .btn:disabled {
+    filter: grayscale(0.5);
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn.g {
+    background: linear-gradient(180deg, #34d399, #10b981 55%, #059669);
+    box-shadow: 0 4px 0 #047857, 0 10px 20px rgba(16,185,129,0.3);
+  }
+  .btn.g:active {
+    box-shadow: 0 1px 0 #047857;
+  }
+  .btn.l {
+    color: var(--primary);
+    background: linear-gradient(180deg, #fff, #e0f2fe);
+    border: 1px solid #bae6fd;
+    box-shadow: 0 3px 0 #38bdf8;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  .full { width: 100%; font-size: 1.1rem; }
+
+  /* Start Screen */
+  .info {
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+    border: 1px solid #7dd3fc;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 2;
+    color: #0c4a6e;
+  }
+  input#username {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    margin: 8px 0 18px;
+    outline: none;
+    direction: ltr;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s;
+  }
+  input#username:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(14,165,233,0.1);
+  }
+  .consent {
+    font-size: 0.8rem;
+    color: var(--slate);
+    margin-bottom: 14px;
+    line-height: 1.8;
+  }
+
+  /* Sticky Header */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .top .in {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    font-family: 'Poppins', sans-serif;
+  }
+  .timer {
+    font-weight: 800;
+    color: var(--primary);
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    padding: 6px 14px;
+    min-width: 96px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .warn { color: var(--red); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  .pb {
+    height: 6px;
+    background: #e0f2fe;
+    border-radius: 9px;
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto 8px;
+  }
+  .pb div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    transition: width 0.3s;
+  }
+
+  /* Question Cards */
+  .q {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e0f2fe;
+    border-radius: 22px;
+    padding: 18px 24px 18px 16px;
+    margin: 16px 0;
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.06);
+    text-align: right;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+  .q::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    border-radius: 0 22px 22px 0;
+  }
+  .qh {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 0 8px 16px 0;
+  }
+  .num {
+    flex-shrink: 0;
+    min-width: 2.4em;
+    height: 2.4em;
+    padding: 0 0.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    font-family: 'Poppins', sans-serif;
+  }
+  .qt {
+    font-size: 1.25rem;
+    line-height: 2.4;
+    font-weight: 700;
+    flex: 1;
+    margin-top: 4px;
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: 8px 0 8px 8px;
+    border: 1.6px solid #f1f5f9;
+    border-radius: 16px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 1.1rem;
+    line-height: 2;
+  }
+  .opt:hover { border-color: #7dd3fc; background: #f0f9ff; }
+  .opt input { display: none; }
+  .lt {
+    flex-shrink: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #46557a;
+    background: #f0f9ff;
+    border: 1.6px solid #bae6fd;
+    font-family: 'Poppins', sans-serif;
+  }
+  .opt.sel { border-color: var(--primary); background: #e0f2fe; }
+  .opt.sel .lt { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .opt.ok { background: #d1fae5 !important; border-color: var(--green) !important; }
+  .opt.ok .lt { background: var(--green) !important; color: #fff !important; border-color: var(--green) !important; }
+  .opt.no { background: #fee2e2 !important; border-color: var(--red) !important; }
+  .opt.no .lt { background: var(--red) !important; color: #fff !important; border-color: var(--red) !important; }
+  .tag {
+    margin-right: auto;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+  }
+  .opt.ok .tag { background: var(--green); }
+  .opt.no .tag { background: var(--red); }
+
+  /* Results */
+  .res { text-align: center; }
+  .res .big { font-size: 3.5rem; font-weight: 800; color: var(--primary); line-height: 1; }
+  .chip {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin: 4px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Section B */
+  .secb { margin-top: 30px; }
+  .secb h2 {
+    display: inline-block;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    color: #fff;
+    border-radius: 99px;
+    padding: 6px 22px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 12px;
+  }
+  .sq {
+    line-height: 2.4;
+    font-size: 1.1rem;
+    margin: 12px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #bae6fd;
+  }
+  .sq:last-child { border-bottom: none; }
+  .sq b.m { float: left; color: var(--primary); font-family: 'Poppins', sans-serif; font-size: 0.85rem; }
+  .sq .sub { margin: 4px 22px 0 0; }
+  .sq .poem { margin: 2px 22px; color: #334155; font-style: italic; }
+  .sq .or { text-align: center; font-weight: 800; color: #0284c7; margin: 10px 0; }
+
+  /* Admin & Modal */
+  .admin table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    direction: ltr;
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+  }
+  .admin th {
+    background: linear-gradient(180deg, #0ea5e9, #0284c7);
+    color: #fff;
+    padding: 10px;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+  }
+  .admin td { padding: 10px; border-bottom: 1px solid #f1f5f9; }
+  .admin tr.row:hover { background: #f0f9ff; cursor: pointer; }
+
+  .ov {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .md {
+    background: #fff;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 850px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .md .hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 800;
+    color: var(--primary);
+    direction: ltr;
+    font-family: 'Poppins', sans-serif;
+  }
+  .md .bd {
+    padding: 20px;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    font-size: 0.85rem;
+  }
+  .kv {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+    line-height: 1.8;
+    word-break: break-all;
+  }
+  .qr {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin: 8px 0;
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    line-height: 2.2;
+  }
+  .qr.c { background: #ecfdf5; border-color: #a7f3d0; }
+  .qr.w { background: #fef2f2; border-color: #fecaca; }
+
+  /* Responsive */
+  @media(max-width: 640px) {
+    h1#main-title { font-size: 2rem; }
+    .qt { font-size: 1.05rem; line-height: 2.2; }
+    .opt { font-size: 0.98rem; padding: 10px 12px; }
+    .btn { padding: 0.8rem 1.2rem; font-size: 1rem; }
+  }
 </style>
 </head>
 <body>
@@ -73,21 +438,21 @@ input#username:focus{border-color:var(--b)}
 <div class="wrap" style="padding-top:28px">
   <div class="brand">Studycare</div>
   <h1 id="main-title">Urdu <span>Model 1</span></h1>
-  <p class="ur" style="color:#64748b;font-weight:600;margin:4px 0">• 100 MCQs • 50 Minutes</p>
+  <p class="ur" style="color:#64748b;font-weight:600;margin:4px 0;text-align:center">• 100 MCQs • 50 Minutes</p>
 </div>
 
 <!-- START -->
 <div class="wrap" id="start-screen" style="margin-top:14px">
   <div class="glass ur">
     <div class="info">
-      <b class="en" style="color:var(--b)">Instructions / ہدایات</b>
-      <ul style="margin:6px 0 0;padding-right:20px">
+      <b class="en" style="color:var(--primary);display:block;margin-bottom:6px">Instructions / ہدایات</b>
+      <ul style="margin:0;padding-right:20px">
         <li>کل سوالات: <b>100</b> | <b>وقت: 50 منٹ</b></li>
         <li>ہر سوال کے چار آپشن ہیں، صحیح جواب منتخب کریں۔</li>
         <li>غلط جواب پر کوئی منفی مارکنگ نہیں ہے۔</li>
       </ul>
     </div>
-    <label class="en" style="font-weight:700;font-size:.9rem">آپ کا نام / Your Full Name</label>
+    <label class="en" style="font-weight:700;font-size:.9rem;display:block;margin-bottom:6px">آپ کا نام / Your Full Name</label>
     <input type="text" id="username" placeholder="Enter your name to begin">
     <div class="consent">اس ٹیسٹ میں آپ کا نام، جوابات، آئی پی ایڈریس، شہر اور ڈیوائس کی معلومات استاد کے لیے محفوظ کی جاتی ہیں۔ شروع کرنے پر آپ اس سے اتفاق کرتے ہیں۔</div>
     <button class="btn full" onclick="startQuiz()">▶ Start Test</button>
@@ -98,7 +463,7 @@ input#username:focus{border-color:var(--b)}
 <div id="quiz-screen" class="hidden">
   <div class="top">
     <div class="in">
-      <div><div style="font-size:.75rem;color:#64748b;font-weight:600">Urdu Model 1 <b id="progress" style="color:var(--b)"></b></div><div style="font-weight:800">Class 12 • 2027</div></div>
+      <div><div style="font-size:.75rem;color:#64748b;font-weight:600">Urdu Model 1 <b id="progress" style="color:var(--primary)"></b></div><div style="font-weight:800">Class 12 • 2027</div></div>
       <div id="timer-display" class="timer">50:00</div>
     </div>
     <div class="pb"><div id="progress-bar"></div></div>
@@ -110,20 +475,20 @@ input#username:focus{border-color:var(--b)}
     <div class="secb ur" id="section-b">
       <h2>Section B</h2> <span class="en" style="font-weight:700;color:#64748b">Descriptive Type Questions</span>
       <div class="card" style="margin-top:12px">
-        <div class="sq"><b class="m">1×8=8</b><b style="color:var(--b)">1.</b> درج ذیل عنوانات میں سے کسی ایک پر مضمون لکھیے۔
+        <div class="sq"><b class="m">1×8=8</b><b style="color:var(--primary)">1.</b> درج ذیل عنوانات میں سے کسی ایک پر مضمون لکھیے۔
           <div class="sub">(a) میری ماں &nbsp; (b) رمضان المبارک &nbsp; (c) کمپیوٹر کی اہمیت &nbsp; (d) علم</div></div>
-        <div class="sq"><b class="m">2×2=4</b><b style="color:var(--b)">2.</b> مندرجہ ذیل اشعار میں سے کسی دو کی تشریح کیجیے۔
+        <div class="sq"><b class="m">2×2=4</b><b style="color:var(--primary)">2.</b> مندرجہ ذیل اشعار میں سے کسی دو کی تشریح کیجیے۔
           <div class="sub">(a)</div><div class="poem">یاروں نے خوب جا کے زمانے سے صلح کی<br>میں ایسا بد دماغ یہاں بھی پچھڑ گیا</div>
           <div class="sub">(b)</div><div class="poem">ہم بانسری پہ موت کی گاتے رہے نغمہ ترا<br>اے زندگی! اے زندگی! رتبہ رہے بالا ترا</div>
           <div class="sub">(c)</div><div class="poem">دائم پڑا ہوا ترے در پر نہیں ہوں میں<br>خاک ایسی زندگی پہ کہ پتھر نہیں ہوں میں</div>
           <div class="sub">(d)</div><div class="poem">غالب وظیفہ خوار ہو دو شاہ کو دعا<br>وہ دن گئے کہ کہتے تھے نوکر نہیں ہوں میں</div></div>
-        <div class="sq"><b class="m">1×4=4</b><b style="color:var(--b)">3.</b> مندرجہ ذیل اقتباس کی تشریح سیاق و سباق کے حوالے سے کیجیے۔
+        <div class="sq"><b class="m">1×4=4</b><b style="color:var(--primary)">3.</b> مندرجہ ذیل اقتباس کی تشریح سیاق و سباق کے حوالے سے کیجیے۔
           <div class="sub">“آخر جب دیکھا کہ یہ لونڈے ٹس سے مس نہیں ہوتے تو کہنے لگے کہ اب جاتے ہو یا نہیں! میں نے کہا: مولوی صاحب! جب تک کوئی دھکے دے کر نہ نکالے گا، اس وقت تک تو ہم جاتے نہیں اور جائیں گے تو ابھی پھر آجائیں گے۔ مولوی صاحب نے جو یہ بے حیائی دیکھی تو ذرا نرم ہوئے۔”</div>
           <div class="or">یا</div>
           <div class="sub">“کیا تجھ میں اتنی طاقت نہیں کہ خدا کے نافرمان انسان کو اپنے آتشی طمانچے سے خبردار کر دے۔ بے شک تجھ میں سب طاقتیں خدا نے رکھی ہیں۔ مگر تو اچھی طاقتوں کو کام میں لاتا ہے جس سے کسی کو تکلیف یا کسی کی دل آزاری نہ ہو۔”</div></div>
-        <div class="sq"><b class="m">1×5=5</b><b style="color:var(--b)">4.</b> اپنے بڑے بھائی کو ایک خط لکھیے جس میں اپنے امتحان کی تیاری کا ذکر کیجیے۔
+        <div class="sq"><b class="m">1×5=5</b><b style="color:var(--primary)">4.</b> اپنے بڑے بھائی کو ایک خط لکھیے جس میں اپنے امتحان کی تیاری کا ذکر کیجیے۔
           <div class="or">یا</div><div class="sub">اپنے اسکول کے پرنسپل کے نام چھٹی کی درخواست دیجیے۔</div></div>
-        <div class="sq"><b class="m">5×2=10</b><b style="color:var(--b)">5.</b> درج ذیل سوالوں میں سے صرف پانچ کے مختصر جواب دیجیے۔
+        <div class="sq"><b class="m">5×2=10</b><b style="color:var(--primary)">5.</b> درج ذیل سوالوں میں سے صرف پانچ کے مختصر جواب دیجیے۔
           <div class="sub">(a) مرزا فرحت اللہ بیگ کب اور کہاں پیدا ہوئے؟</div>
           <div class="sub">(b) شامل نصاب مضمون “مٹی کا تیل” کے مضمون نگار کون ہیں؟</div>
           <div class="sub">(c) لفظ “نہار” کن دو زبانوں میں استعمال ہوتا ہے؟</div>
@@ -134,14 +499,14 @@ input#username:focus{border-color:var(--b)}
           <div class="sub">(h) کس فارسی شاعر سے متاثر ہو کر “میرا سفر” نظم لکھی گئی؟</div>
           <div class="sub">(i) نظم “کھیتی” کا مرکزی کردار کون ہے؟</div>
           <div class="sub">(j) اکبرالہ آبادی کس رسالے کی نورتنوں میں شمار ہوتے تھے؟</div></div>
-        <div class="sq"><b class="m">5×3=15</b><b style="color:var(--b)">6.</b> مندرجہ ذیل میں سے کوئی تین سوالوں کے جواب دیجیے۔
+        <div class="sq"><b class="m">5×3=15</b><b style="color:var(--primary)">6.</b> مندرجہ ذیل میں سے کوئی تین سوالوں کے جواب دیجیے۔
           <div class="sub">(a) افسانہ “ٹوبہ ٹیک سنگھ” میں پیڑ پر چڑھے ہوئے پاگل نے کس مسئلہ پر تقریر کی؟</div>
           <div class="sub">(b) سید سلیمان ندوی کا تعارف پیش کیجیے۔</div>
           <div class="sub">(c) وزیر آغا کی شخصیت سے اپنی واقفیت کا اظہار کیجیے۔</div>
           <div class="sub">(d) قطعۂ تاریخ “غم ارشد” کا جائزہ پیش کیجیے۔</div>
           <div class="sub">(e) انیس کی منظر نگاری پر ایک مضمون لکھیے۔</div>
           <div class="sub">(f) ردیف کی تعریف مع مثال لکھیے۔</div></div>
-        <div class="sq" style="border:0"><b class="m">1×4=4</b><b style="color:var(--b)">7.</b> درج ذیل عبارت کی تلخیص پیش کیجیے۔
+        <div class="sq" style="border:0"><b class="m">1×4=4</b><b style="color:var(--primary)">7.</b> درج ذیل عبارت کی تلخیص پیش کیجیے۔
           <div class="sub">“معلوم نہیں یہ بات معقول تھی یا غیر معقول، بہرحال دانش مندوں کے فیصلے کے مطابق ادھر ادھر اونچی سطح پر کانفرنسیں ہوئیں اور بالآخر ایک دن پاگلوں کے تبادلے کے لیے مقرر ہو گیا۔ اچھی طرح چھان بین کی گئی۔ وہ مسلمان پاگل جن کے لواحقین ہندوستان ہی میں تھے، وہیں رہنے دیے گئے تھے۔ جو باقی تھے، ان کو سرحد پر روانہ کر دیا گیا۔”</div>
           <div class="or">یا</div>
           <div class="sub">درج ذیل میں سے کسی ایک سبق کا خلاصہ لکھیے۔<br>(a) ابراہیم سقہ &nbsp; (b) ٹوبہ ٹیک سنگھ &nbsp; (c) نظم گفتگو</div></div>
@@ -149,16 +514,16 @@ input#username:focus{border-color:var(--b)}
     </div>
 
     <div style="text-align:center;margin:30px 0 14px">
-      <button id="submit-btn" class="btn g full" style="max-width:420px" onclick="promptSubmit()">✅ Submit Test</button>
+      <button id="submit-btn" class="btn g full" style="max-width:420px;margin:0 auto" onclick="promptSubmit()">✅ Submit Test</button>
     </div>
     <div id="inline-score-display" class="hidden">
       <div class="card res">
-        <div class="en" style="font-weight:800;color:var(--b)">📊 آپ کا نتیجہ / Your Result</div>
+        <div class="en" style="font-weight:800;color:var(--primary);font-size:1.2rem;margin-bottom:10px">📊 آپ کا نتیجہ / Your Result</div>
         <div class="en" style="display:flex;justify-content:center;gap:40px;margin-top:10px">
           <div><div class="big" id="inline-score">0</div><small style="color:#64748b;font-weight:700">SCORE / 100</small></div>
           <div><div class="big" style="color:#059669" id="inline-percentage">0%</div><small style="color:#64748b;font-weight:700">PERCENTAGE</small></div>
         </div>
-        <div style="margin-top:12px">
+        <div style="margin-top:16px">
           <span class="chip" style="background:#ecfdf5;color:#047857" id="inline-correct"></span>
           <span class="chip" style="background:#fef2f2;color:#b91c1c" id="inline-wrong"></span>
           <span class="chip" style="background:#f1f5f9;color:#475569" id="inline-left"></span>
@@ -171,10 +536,10 @@ input#username:focus{border-color:var(--b)}
 <!-- ADMIN -->
 <div class="wrap hidden admin" id="admin-screen" style="margin-top:20px">
   <div class="card en">
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-      <h2 style="margin:0">🔒 Session Analytics</h2>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+      <h2 style="margin:0;font-size:1.2rem;color:var(--text)">🔒 Session Analytics</h2>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <input id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." style="padding:8px;border:1px solid #e2e8f0;border-radius:12px">
+        <input id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." style="padding:8px;border:1px solid #e2e8f0;border-radius:12px;outline:none;font-family:'Poppins'">
         <button class="btn l" onclick="loadAdminData()">🔄 Refresh</button>
         <button class="btn l" onclick="exportToCSV()">⬇ CSV</button>
         <button class="btn l" onclick="exitAdmin()">Exit</button>
