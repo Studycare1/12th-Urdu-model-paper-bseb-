@@ -2,335 +2,820 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Urdu Guess Paper 2026 Quiz</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root {
-    --bg: #e0e5ec;
-    --light: #ffffff;
-    --dark: #a3b1c6;
-    --text: #39445a;
-    --accent: #5b6ef5;
-    --green: #2ed573;
-    --red: #ff4757;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Noto Nastaliq Urdu', sans-serif; }
-body { 
-    background-color: var(--bg); color: var(--text); margin: 0; padding: 20px 15px; 
-    display: flex; flex-direction: column; align-items: center; min-height: 100vh;
-}
-h1, h2, h3 { text-align: center; margin-top: 0; }
-.hidden { display: none !important; }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Urdu Guess Paper 2026</title>
 
-/* Neomorphic Base */
-.neo-box {
-    background: var(--bg); border-radius: 20px; padding: 20px; width: 100%; max-width: 700px;
-    box-shadow: 8px 8px 16px var(--dark), -8px -8px 16px var(--light);
-    margin-bottom: 20px;
-}
-.neo-btn {
-    display: block; width: 100%; padding: 15px; border: none; border-radius: 15px; 
-    background: var(--bg); color: var(--accent); font-weight: 600; font-size: 16px; cursor: pointer;
-    box-shadow: 6px 6px 12px var(--dark), -6px -6px 12px var(--light); transition: .1s;
-}
-.neo-btn:active { box-shadow: inset 4px 4px 8px var(--dark), inset -4px -4px 8px var(--light); transform: scale(0.98); }
-.neo-btn-primary { color: #fff; background: linear-gradient(135deg, #7b8fff, #5b6ef5); box-shadow: 6px 6px 12px var(--dark), -6px -6px 12px var(--light); }
-
-/* Quiz Screen */
-.q-header { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 15px; font-weight: 600; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 10; border-bottom: 2px solid var(--dark); }
-.q-text { font-size: 18px; font-weight: 600; margin-bottom: 20px; line-height: 1.8; }
-.opt-btn {
-    display: block; width: 100%; text-align: right; padding: 12px; margin-bottom: 10px;
-    border: none; border-radius: 12px; background: var(--bg); color: var(--text); font-size: 16px; cursor: pointer;
-    box-shadow: 4px 4px 8px var(--dark), -4px -4px 8px var(--light); transition: .1s;
-}
-.opt-btn.selected {
-    box-shadow: inset 4px 4px 8px var(--dark), inset -4px -4px 8px var(--light);
-    color: var(--accent); font-weight: bold;
-}
-
-/* Result Screen */
-.result-card { border-right: 6px solid #ccc; padding: 15px; margin-bottom: 15px; background: var(--bg); border-radius: 10px; box-shadow: 4px 4px 8px var(--dark), -4px -4px 8px var(--light); }
-.result-card.correct { border-right-color: var(--green); }
-.result-card.wrong { border-right-color: var(--red); }
-.rs-ans { font-size: 14px; margin-top: 8px; }
-.rs-correct-text { color: var(--green); font-weight: bold; }
-.rs-wrong-text { color: var(--red); font-weight: bold; }
-.rs-reason { font-size: 13px; color: #555; margin-top: 5px; background: rgba(0,0,0,0.05); padding: 5px; border-radius: 5px; }
-
-/* Rank Screen */
-.rank-item {
-    display: flex; justify-content: space-between; padding: 12px; margin-bottom: 10px;
-    border-radius: 10px; box-shadow: 4px 4px 8px var(--dark), -4px -4px 8px var(--light); font-weight: 600;
-}
-.rank-1 { color: #d4af37; } /* Gold */
-.rank-2 { color: #aaa9ad; } /* Silver */
-.rank-3 { color: #cd7f32; } /* Bronze */
-</style>
-</head>
-<body>
-
-<!-- Start Screen (Without Name Input) -->
-<div id="startScreen" class="neo-box">
-    <h2>Urdu Guess Paper Quiz 2026</h2>
-    <p style="text-align:center; font-size:15px; margin-bottom:30px;">ٹیسٹ شروع کرنے کے لیے نیچے بٹن دبائیں</p>
-    <button class="neo-btn neo-btn-primary" onclick="startQuiz()">ٹیسٹ شروع کریں (100 سوالات)</button>
-</div>
-
-<!-- Quiz Screen -->
-<div id="quizScreen" class="hidden">
-    <div class="neo-box" style="max-width: 700px;">
-        <div class="q-header">
-            <span id="qProgress">سوال 1 / 100</span>
-            <span id="qScore">اسکور: 0</span>
-        </div>
-        <div id="quizContent" style="max-height: 65vh; overflow-y: auto; padding-left: 10px;"></div>
-        <button class="neo-btn neo-btn-primary" style="margin-top: 20px;" onclick="submitQuiz()">ٹیسٹ جمع کریں</button>
-    </div>
-</div>
-
-<!-- Result Screen -->
-<div id="resultScreen" class="hidden">
-    <div class="neo-box" style="text-align: center;">
-        <h2>آپ کا نتیجہ</h2>
-        <h1 id="finalScore" style="color: var(--accent); font-size: 40px;">0 / 100</h1>
-        <button class="neo-btn" onclick="showRankScreen()">رینک لسٹ دیکھیں 🏆</button>
-        <button class="neo-btn" style="margin-top:10px; color: var(--text);" onclick="location.reload()">دوبارہ کھیلیں</button>
-    </div>
-    <div id="reviewArea" style="max-width: 700px;"></div>
-</div>
-
-<!-- Rank Screen -->
-<div id="rankScreen" class="hidden">
-    <div class="neo-box" style="max-width: 600px;">
-        <h2>🏆 Rank List 🏆</h2>
-        <div id="rankList"></div>
-        <button class="neo-btn" style="margin-top: 20px; color: var(--text);" onclick="location.reload()">واپس جائیں</button>
-    </div>
-</div>
-
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
 <script>
-// 100 MCQs
-const quizData = [
-    { q: "غزل کی زبان کا لفظ ہے؟", options: ["فارسی", "اردو", "عربی", "ترکی"], correct: 2, reason: "صحیح جواب: عربی" },
-    { q: "اردو تنقید کا پانی کس نے کہا ہے؟", options: ["محسنین آزاد", "شمیم عثمانی", "مولانا حالی", "سید سلیمان ندوی"], correct: 2, reason: "صحیح جواب: مولانا حالی" },
-    { q: "مسلسل اور طویل نظم کو کیا کہتے ہیں؟", options: ["مثنوی", "رباعی", "نظم", "قصیدہ"], correct: 0, reason: "صحیح جواب: مثنوی" },
-    { q: "مرزا تقی میر کو کس صنف کا بادشاہ کہلاتے ہیں؟", options: ["قصیدہ", "مثنوی", "رباعی", "غزل"], correct: 3, reason: "صحیح جواب: غزل" },
-    { q: "تحریک آزادی میں کس ادیب کا اہم کردار ہے؟", options: ["شمیم عثمانی", "مولانا آزاد", "سر سید احمد خان", "اقبال"], correct: 1, reason: "صحیح جواب: مولانا آزاد" },
-    { q: "جیلانی بانوی کی پیدائش کہاں ہوئی؟", options: ["گھوٹکی", "میرٹھ", "سہارنپور", "دلی"], correct: 2, reason: "صحیح جواب: سہارنپور" },
-    { q: "شخص جاوید کی مصنف ہیں؟", options: ["شمیم عثمانی", "انشائیہ", "خاکہ", "افسانہ"], correct: 1, reason: "صحیح جواب: انشائیہ" },
-    { q: "شفیع جاوید کا پہلا افسانہ کس رسالے میں شائع ہوا؟", options: ["ساقی", "مخزن", "اپنی", "شمع"], correct: 2, reason: "صحیح جواب: اپنی" },
-    { q: "غبار خاطر کے خطوط کس جیل سے لکھے گئے؟", options: ["ہزاری باغ جیل", "باگی پور جیل", "قلعہ احمد نگر جیل", "تاج محل جیل"], correct: 2, reason: "صحیح جواب: قلعہ احمد نگر جیل" },
-    { q: "رسالہ تہذیب الاخلاق کس نے جاری کیا؟", options: ["مولانا حالی", "مولوی عبدالحق", "محسنین آزاد", "سرسید احمد خان"], correct: 3, reason: "صحیح جواب: سرسید احمد خان" },
-    { q: "نظم 'ہم گئے' کس کی نظم ہے؟", options: ["جذبی", "فیض احمد فیض", "ن م راشد", "علی سردار جعفری"], correct: 3, reason: "صحیح جواب: علی سردار جعفری" },
-    { q: "علی سردار جعفری کی پیدائش کہاں ہوئی؟", options: ["گورکھپور", "الہ آباد", "دہلی", "لکھنؤ"], correct: 0, reason: "صحیح جواب: گورکھپور" },
-    { q: "نظم 'سخی' کا مرکزی کردار کون ہے؟", options: ["انسان", "وقت", "کسان", "دنیا"], correct: 1, reason: "صحیح جواب: وقت" },
-    { q: "علی سردار جعفری کی وفات کب ہوئی؟", options: ["1998ء", "2000ء", "1999ء", "2001ء"], correct: 1, reason: "صحیح جواب: 2000ء" },
-    { q: "'برق کلیسا' کس کی نظم ہے؟", options: ["ن م راشد", "شبیر", "میراجی", "فراق گورکھپوری"], correct: 0, reason: "صحیح جواب: ن م راشد" },
-    { q: "اکبر الہ آبادی کی شاعری کے عناصر؟", options: ["طنز و مزاح", "رومانی", "حقیقت نگاری", "تصوف"], correct: 0, reason: "صحیح جواب: طنز و مزاح" },
-    { q: "'تضاد' عنصر سے کس قدر زیادہ کا تعلق؟", options: ["دونوں", "طنزیہ", "سنجیدہ", "رومانی"], correct: 0, reason: "صحیح جواب: دونوں" },
-    { q: "'تضاد' عنصر کس طرح کی نظم ہے؟", options: ["طنزیہ", "رومانی", "سنجیدہ", "رومانی"], correct: 0, reason: "صحیح جواب: طنزیہ" },
-    { q: "نصاب میں شامل نظم 'ہم نہیں جانتے' کا ترجمہ کس زبان سے؟", options: ["انگریزی", "جرمن", "بنگالی", "فرانسیسی"], correct: 2, reason: "صحیح جواب: بنگالی" },
-    { q: "غزل کا پہلا شعر جس میں دونوں مصرعے ہم قافیہ ہوتے ہیں کیا کہلاتا ہے؟", options: ["مقطع", "حسن مطلع", "ذیل مطلع", "مطلع"], correct: 3, reason: "صحیح جواب: مطلع" },
-    { q: "مولانا آزاد پہلی بار کس عمر میں کالج سے صدر ہوئے؟", options: ["35 سال", "40 سال", "42 سال", "45 سال"], correct: 0, reason: "صحیح جواب: 35 سال" },
-    { q: "مولانا آزاد کس ملک میں پیدا ہوئے؟", options: ["ہندوستان", "پاکستان", "سعودی عرب", "بنگلہ دیش"], correct: 0, reason: "صحیح جواب: ہندوستان" },
-    { q: "اردو کی پہلی خود نوشت کا نام بتائیں؟", options: ["اعمال نامہ", "کالا پانی", "انشائیہ", "آب حیات"], correct: 1, reason: "صحیح جواب: کالا پانی" },
-    { q: "احسان دانش کی تجربہ کس صنف سے ہے؟", options: ["سوانح", "خود نوشت", "طنز", "مزاح"], correct: 1, reason: "صحیح جواب: خود نوشت" },
-    { q: "غلط نامہ کا صیح ہے؟", options: ["افسانہ", "ناول", "ڈرامہ", "انشائیہ"], correct: 0, reason: "صحیح جواب: افسانہ" },
-    { q: "رجب علی بیگ سرور کہاں کے باشندے تھے؟", options: ["لکھنؤ", "الہ آباد", "علی گڑھ", "کاکوری"], correct: 0, reason: "صحیح جواب: لکھنؤ" },
-    { q: "فن آزاد کی معاشرت کس نے پیش کی ہے؟", options: ["لکھنؤ", "دہلی", "حیدرآباد", "عظیم آباد"], correct: 0, reason: "صحیح جواب: لکھنؤ" },
-    { q: "دبستان دہلی کے خالق کے دور میں مجموعہ کا نام کیا ہے؟", options: ["غبار خاطر", "نثر آزاد", "اردو، پنجابی", "محمد کاظم"], correct: 2, reason: "صحیح جواب: اردو، پنجابی" },
-    { q: "مرزا غالب کی وفات کب ہوئی؟", options: ["1867ء", "1870ء", "1869ء", "1866ء"], correct: 2, reason: "صحیح جواب: 1869ء" },
-    { q: "دبستان میں کس نظریاتی سردار جعفری کی ہے؟", options: ["میر انیس", "میر تقی میر", "مولانا حالی", "غالب"], correct: 2, reason: "صحیح جواب: مولانا حالی" },
-    { q: "خود غرض انسان کے والد کا کیا نام تھا؟", options: ["سید بدر الدین", "سید محمد", "سید علی", "سید مسعود"], correct: 1, reason: "صحیح جواب: سید محمد" },
-    { q: "سید سلیمان ندوی کا پہلا مضمون کس اخبار میں شائع ہوا؟", options: ["الہلال", "البلال", "البلاغ", "الہام"], correct: 2, reason: "صحیح جواب: البلاغ" },
-    { q: "سید سلیمان ندوی کس کے شاگرد تھے؟", options: ["حالی", "ابوالکلام آزاد", "شبلی نعمانی", "سرسید احمد خان"], correct: 2, reason: "صحیح جواب: شبلی نعمانی" },
-    { q: "مضمون 'انشائیہ کیوں ہے' کے مصنف کون ہیں؟", options: ["ڈاکٹر آغا", "پطرس بخاری", "فرحت اللہ بیگ", "رشید احمد صدیقی"], correct: 0, reason: "صحیح جواب: ڈاکٹر آغا" },
-    { q: "ڈاکٹر آغا کی پیدائش کب ہوئی؟", options: ["1925ء", "1921ء", "1924ء", "1929ء"], correct: 1, reason: "صحیح جواب: 1921ء" },
-    { q: "یعقوب اور یوسف میں کیا نسبت ہے؟", options: ["بھائی", "رشتہ داری", "استاد شاگرد", "باپ بیٹا"], correct: 0, reason: "صحیح جواب: بھائی" },
-    { q: "'ہجرت' کیا ہے؟", options: ["ناول", "افسانہ", "ڈرامہ", "انشائیہ"], correct: 1, reason: "صحیح جواب: افسانہ" },
-    { q: "احمد جمال پاشا کے والد کا کیا نام تھا؟", options: ["کرامت حسین", "شجاعت حسین", "صداقت حسین", "رفاقت حسین"], correct: 0, reason: "صحیح جواب: کرامت حسین" },
-    { q: "فورٹ ولیم کالج کہاں قائم کیا گیا تھا؟", options: ["حیدرآباد", "دہلی", "لاہور", "کلکتہ"], correct: 3, reason: "صحیح جواب: کلکتہ" },
-    { q: "دبستان دہلی کے کس نے کتاب منصوب ہے؟", options: ["قصہ چہار درویش", "فنون لطیفہ", "باغ و بہار", "آرائش محفل"], correct: 3, reason: "صحیح جواب: آرائش محفل" },
-    { q: "'مرزاتو شہ' کے کیا ہیں؟", options: ["میر", "شعرا", "غالب", "مشتاق"], correct: 1, reason: "صحیح جواب: شعرا" },
-    { q: "'ہم چراغوں کے لینے' پہنچ کے کا مطلب؟", options: ["ہاتھ", "مہر", "سوا", "درد"], correct: 0, reason: "صحیح جواب: ہاتھ" },
-    { q: "درج ذیل میں کون سا لفظ مذکر ہے؟", options: ["اذان", "بیدق", "باغ", "افواہ"], correct: 2, reason: "صحیح جواب: باغ" },
-    { q: "درج ذیل میں کون سا لفظ مونث ہے؟", options: ["بازار", "اظہار", "اشارہ", "پتھر"], correct: 2, reason: "صحیح جواب: اشارہ" },
-    { q: "درج ذیل میں 'آدم آدم' کون ہے؟", options: ["دستانہ", "کتب خانہ", "چوکھٹ", "خوبصورت"], correct: 1, reason: "صحیح جواب: کتب خانہ" },
-    { q: "درج ذیل میں کون سا محاورہ ہے؟", options: ["ٹخنہ", "پہاڑ", "آری", "دنیا"], correct: 0, reason: "صحیح جواب: ٹخنہ" },
-    { q: "وہ جملہ جو کسی خیالی یا فرضی بات پر دال ہو تو اسے کیا کہتے ہیں؟", options: ["خطاب", "لقب", "فعل", "کیتھ"], correct: 2, reason: "صحیح جواب: فعل" },
-    { q: "'ذات' کی ضد کیا ہوگی؟", options: ["عزت", "وفا", "جفا", "عظمت"], correct: 0, reason: "صحیح جواب: عزت" },
-    { q: "'ناک میں دم کرنا' کا مطلب کیا ہے؟", options: ["ناک میں دوا ڈالنا", "تنگ کرنا", "پردہ ہونا", "پریشان کرنا"], correct: 1, reason: "صحیح جواب: تنگ کرنا" },
-    { q: "'شوق' کا مترادف کیا ہوگا؟", options: ["ذوق", "خوف", "شائق", "لطف"], correct: 0, reason: "صحیح جواب: ذوق" },
-    { q: "'حسرت بیان' کیا ہے؟", options: ["مشوی", "رباعی", "ناول", "قصیدہ"], correct: 1, reason: "صحیح جواب: رباعی" },
-    { q: "نظام جدید کے ارتقاء میں کس انجمن کی تاریخی اہمیت ہے؟", options: ["انجمن پنجاب", "ادبی انجمن", "انجمن حمایت اسلام", "انجمن ترقی اردو"], correct: 2, reason: "صحیح جواب: انجمن حمایت اسلام" },
-    { q: "درج ذیل شعراء میں سے کس کا تعلق علوم سے رہا ہے؟", options: ["شاد عظیم آبادی", "غالب", "اقبال", "ساحر لدھیانوی"], correct: 1, reason: "صحیح جواب: غالب" },
-    { q: "گرائمر کا تعلق کس فن سے ہے؟", options: ["غزل", "مرثیہ", "رباعی", "قصیدہ"], correct: 0, reason: "صحیح جواب: غزل" },
-    { q: "امن پسندوں کے ہمدردی کے شاعر کون ہیں؟", options: ["ولی دکنی", "سودا", "شبیر", "فیض احمد فیض"], correct: 1, reason: "صحیح جواب: سودا" },
-    { q: "رات کی پیدائش کہاں ہوئی؟", options: ["لکھنؤ", "مرشد آباد", "گیا", "عظیم آباد"], correct: 0, reason: "صحیح جواب: لکھنؤ" },
-    { q: "'زلف' کے معنی کیا ہے؟", options: ["درد", "ولی دکنی", "لاوخی", "گھنگھور"], correct: 3, reason: "صحیح جواب: گھنگھور" },
-    { q: "ولی کی تاریخ وفات کیا ہے؟", options: ["1700ء", "1720ء", "1725ء", "کوئی نہیں"], correct: 0, reason: "صحیح جواب: 1700ء" },
-    { q: "مزار کا حال کس باغ میں ہے؟", options: ["آگرہ", "بھنڈی", "راجی", "کوئی نہیں"], correct: 0, reason: "صحیح جواب: آگرہ" },
-    { q: "دبستان دہلی کے سب سے بڑے غزل گو شاعر کون ہیں؟", options: ["ولی دکنی", "نواسی", "قلق شبشاہ", "اینشاشامی"], correct: 0, reason: "صحیح جواب: ولی دکنی" },
-    { q: "میر کی زبان مختصر بیان کی؟", options: ["انوں", "مان", "انشاء", "سادہ"], correct: 3, reason: "صحیح جواب: سادہ" },
-    { q: "اردو کی پہلی ادبی داستان کی شناخت کریں:", options: ["قصہ مہر و ماہ", "سس رک", "باغ و بہار", "داستان امیر حمزہ"], correct: 0, reason: "صحیح جواب: قصہ مہر و ماہ" },
-    { q: "داستان 'باغ و بہار' کے مصنف کون ہیں؟", options: ["ولی دکنی", "میر امن", "ملاجی", "دین محمد"], correct: 1, reason: "صحیح جواب: میر امن" },
-    { q: "اردو میں مختصر افسانے کی صنف کہاں سے آئی؟", options: ["عربی سے", "فارسی سے", "مغرب سے", "یونان سے"], correct: 2, reason: "صحیح جواب: مغرب سے" },
-    { q: "نیو کلاسیکل دور کا نام بتائیں؟", options: ["ارشد گھگی", "شعوری", "ہری گھگی", "فضل دین"], correct: 1, reason: "صحیح جواب: شعوری" },
-    { q: "مختصر افسانہ کی روایت کب شروع ہوئی؟", options: ["پہلے اردو", "بی بی", "سعادت حسن منٹو", "سجاد حیدر یلدرم"], correct: 0, reason: "صحیح جواب: پہلے اردو" },
-    { q: "قتیل شفائی کی اکثر نظمیں کس پر مبنی ہیں؟", options: ["1935ء", "1937ء", "1934ء", "1940ء"], correct: 0, reason: "صحیح جواب: 1935ء" },
-    { q: "سعادت حسن منٹو کی وفات کب ہوئی؟", options: ["1955ء", "1957ء", "1956ء", "1954ء"], correct: 0, reason: "صحیح جواب: 1955ء" },
-    { q: "'پراس' کس کا افسانہ ہے؟", options: ["غلام عباس", "شوکت صدیقی", "عصمت چغتائی", "شائع ہادی"], correct: 2, reason: "صحیح جواب: عصمت چغتائی" },
-    { q: "'پراس' کیا ہے؟", options: ["ناول", "ڈرامہ", "افسانہ", "مشوی"], correct: 2, reason: "صحیح جواب: افسانہ" },
-    { q: "مادری زبان کون سی ہے؟", options: ["کنڑ", "اودھ", "دلی", "کاکا تے"], correct: 0, reason: "صحیح جواب: کنڑ" },
-    { q: "مادر علمی کا مکمل نام کیا ہے؟", options: ["امراؤ جان", "انورا جان", "اسرا جان", "الہی بخش"], correct: 0, reason: "صحیح جواب: امراؤ جان" },
-    { q: "جوش کی خود نوشت کا نام کیا ہے؟", options: ["دوحاب", "یادوں کی بارات", "شعلہ نوا", "قفس"], correct: 1, reason: "صحیح جواب: یادوں کی بارات" },
-    { q: "درج ذیل میں سے کون سی تحریر افسانہ ہے؟", options: ["آوازہ", "کالا الہاب", "خواب", "گمشدہ اور خواب"], correct: 3, reason: "صحیح جواب: گمشدہ اور خواب" },
-    { q: "میر بند کی وفات کب ہوئی؟", options: ["1870ء", "1872ء", "1873ء", "1874ء"], correct: 3, reason: "صحیح جواب: 1874ء" },
-    { q: "مرثیہ کے لیے پہلی بار کس نے اہمیت اختیار کی؟", options: ["میر تقی میر", "انیس", "سودا", "دبیر"], correct: 0, reason: "صحیح جواب: میر تقی میر" },
-    { q: "مرثیہ 'نور سحر' کب لکھی گئی؟", options: ["1503ء", "1504ء", "1505ء", "1503ء"], correct: 0, reason: "صحیح جواب: 1503ء" },
-    { q: "عطا کاکوی کی کون سی نظم نصاب میں شامل ہے؟", options: ["قلم اردو", "غم راشد", "غم راشد", "غم راشد"], correct: 0, reason: "صحیح جواب: قلم اردو" },
-    { q: "درج ذیل میں سے الطاف حسین حالی کی تصنیف کون ہے؟", options: ["اردو ادب کی تاریخ", "ترقی پسند شاعری", "نیا ادب", "مقدمہ شعر و شاعری"], correct: 3, reason: "صحیح جواب: مقدمہ شعر و شاعری" },
-    { q: "اکبر الہ آبادی کو 'خان بہادر' کے خطاب سے کب نوازا گیا؟", options: ["1895ء", "1898ء", "1897ء", "1896ء"], correct: 1, reason: "صحیح جواب: 1898ء" },
-    { q: "درج ذیل میں سے کون مشہور شاعر ہیں؟", options: ["نظیری", "آتش", "فائز", "ذوق"], correct: 0, reason: "صحیح جواب: نظیری" },
-    { q: "'ساقی نامہ' کس شاعر نے لکھا ہے؟", options: ["قلی ہدایتی", "میر تقی میر", "ساحر لدھیانوی", "سردار جعفری"], correct: 1, reason: "صحیح جواب: میر تقی میر" },
-    { q: "گرائمر کا تعلق کس صنف شاعری سے ہے؟", options: ["غزل", "قصیدہ", "مرثیہ", "رباعی"], correct: 1, reason: "صحیح جواب: قصیدہ" },
-    { q: "ایسی نظم کو کیا کہتے ہیں جس میں کسی کی تعریف بیان کی جاتی ہے؟", options: ["قطعہ", "مرثیہ", "مشوی", "قصیدہ"], correct: 3, reason: "صحیح جواب: قصیدہ" },
-    { q: "سودا کس حیثیت سے مشہور ہیں؟", options: ["مرثیہ گو", "غزل گو", "رباعی گو", "قصیدہ گو"], correct: 3, reason: "صحیح جواب: قصیدہ گو" },
-    { q: "ڈپٹی نذیر احمد کی مشہور شخصیت کے استاد کون تھے؟", options: ["عظیم بیگ", "عبداللہ بیگ", "مولوی عبداللہ", "فرحت اللہ بیگ"], correct: 2, reason: "صحیح جواب: مولوی عبداللہ" },
-    { q: "ڈپٹی نذیر احمد کی کہانی کا تعلق کس صنف ادب سے ہے؟", options: ["افسانہ", "ناول", "ڈرامہ", "انشائیہ"], correct: 0, reason: "صحیح جواب: افسانہ" },
-    { q: "اردو کا پہلا ناول نگار کون ہے؟", options: ["مولوی ذکاء اللہ", "مولوی عبدالحق", "فرحت اللہ بیگ", "مولوی عبدالصمد"], correct: 0, reason: "صحیح جواب: مولوی ذکاء اللہ" },
-    { q: "ڈپٹی نذیر احمد کی کہانیوں کی شکل میں کس نے پیش کیا؟", options: ["پہلے چند", "حالی", "خواجہ حسن نظامی", "ڈپٹی نذیر احمد"], correct: 0, reason: "صحیح جواب: پہلے چند" },
-    { q: "'معصوم فرشتے' اردو کے کس شاعر کا افسانہ ہے؟", options: ["خواجہ حسن نظامی", "سرسید احمد خان", "ترن تار سہار", "رشید احمد صدیقی"], correct: 0, reason: "صحیح جواب: خواجہ حسن نظامی" },
-    { q: "'ماضی کی مثال' کے:", options: ["ماضی کی مثال", "کامیا", "کامیا", "کہتا ہے"], correct: 0, reason: "صحیح جواب: ماضی کی مثال" },
-    { q: "ان میں صنف کون ہے؟", options: ["حرکت", "محرک", "جہالت", "کوئی نہیں"], correct: 0, reason: "صحیح جواب: حرکت" },
-    { q: "طنز کی ضد کیا ہوگی؟", options: ["جامل", "جھل", "جہلا", "سنجیدگی"], correct: 3, reason: "صحیح جواب: سنجیدگی" },
-    { q: "حسن کا مترادف کیا ہوگا؟", options: ["جمال", "کمال", "جھیل", "خوبصورت"], correct: 3, reason: "صحیح جواب: خوبصورت" },
-    { q: "درج ذیل میں اسم نکرہ کون ہے؟", options: ["قلم", "قائد", "مقول", "کوئی نہیں"], correct: 0, reason: "صحیح جواب: قلم" },
-    { q: "ان میں سے مذکر کی شناخت کیجیے:", options: ["تعلیم", "خوشبو", "بدبو", "اخبار"], correct: 0, reason: "صحیح جواب: تعلیم" },
-    { q: "درج ذیل میں سے مونث کی شناخت کیجیے:", options: ["قلم", "آبرو", "اثر", "کاغذ"], correct: 1, reason: "صحیح جواب: آبرو" },
-    { q: "'تم کہاں جا رہے ہو؟' یہ کس طرح کا جملہ ہے؟", options: ["استفہامیہ", "خبریہ", "امریہ", "فجائیہ"], correct: 0, reason: "صحیح جواب: استفہامیہ" },
-    { q: "امانت کا مترادف کیا ہوگا؟", options: ["وکالت", "دیانت", "کرامت", "خیانت"], correct: 1, reason: "صحیح جواب: دیانت" },
-    { q: "درج ذیل میں اسم نکرہ کون ہے؟", options: ["گنگا", "آری", "تاج محل", "پتہ"], correct: 0, reason: "صحیح جواب: گنگا" }
-];
-
-let currentUser = "";
-let userAnswers = [];
-let currentScore = 0;
-
-function startQuiz() {
-    // Auto-generate a random student name for the rank list
-    currentUser = "طالب علم " + Math.floor(1000 + Math.random() * 9000);
-    
-    document.getElementById('startScreen').classList.add('hidden');
-    document.getElementById('quizScreen').classList.remove('hidden');
-    
-    userAnswers = new Array(quizData.length).fill(null);
-    renderQuestions();
-}
-
-function renderQuestions() {
-    const container = document.getElementById('quizContent');
-    container.innerHTML = '';
-    
-    quizData.forEach((item, index) => {
-        const div = document.createElement('div');
-        div.style.marginBottom = '25px';
-        div.innerHTML = `<div class="q-text">${index + 1}. ${item.q}</div>`;
-        
-        item.options.forEach((opt, optIndex) => {
-            const btn = document.createElement('button');
-            btn.className = 'opt-btn';
-            btn.innerHTML = opt;
-            btn.onclick = () => selectOption(index, optIndex, btn, div);
-            div.appendChild(btn);
-        });
-        container.appendChild(div);
-    });
-}
-
-function selectOption(qIndex, oIndex, btn, parentDiv) {
-    userAnswers[qIndex] = oIndex;
-    const siblings = parentDiv.querySelectorAll('.opt-btn');
-    siblings.forEach(s => s.classList.remove('selected'));
-    btn.classList.add('selected');
-}
-
-function submitQuiz() {
-    if(userAnswers.includes(null)) {
-        if(!confirm("آپ نے کچھ سوالات کے جوابات نہیں دیے۔ کیا آپ پھر بھی جمع کرنا چاہتے ہیں؟")) return;
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { 
+        sans: ['Poppins','system-ui','sans-serif'],
+        urdu: ['Noto Nastaliq Urdu', 'serif']
+      },
+      colors: {
+        primary:'#0ea5e9', primaryDark:'#0284c7', primaryLight:'#e0f2fe',
+        correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f0f9ff'
+      }
     }
-
-    currentScore = 0;
-    const reviewArea = document.getElementById('reviewArea');
-    reviewArea.innerHTML = '<h3 style="text-align:center; margin-top:30px;">جوابات کی جانچ پڑتال</h3>';
-
-    quizData.forEach((item, index) => {
-        const isCorrect = userAnswers[index] === item.correct;
-        if (isCorrect) currentScore++;
-
-        const card = document.createElement('div');
-        card.className = `result-card ${isCorrect ? 'correct' : 'wrong'}`;
-        
-        let html = `<div style="font-weight:bold; margin-bottom:10px;">${index+1}. ${item.q}</div>`;
-        html += `<div class="rs-ans">آپ کا جواب: <span class="${isCorrect ? 'rs-correct-text' : 'rs-wrong-text'}">${userAnswers[index] !== null ? item.options[userAnswers[index]] : 'نہیں دیا'}</span></div>`;
-        
-        if (!isCorrect) {
-            html += `<div class="rs-ans">صحیح جواب: <span class="rs-correct-text">${item.options[item.correct]}</span></div>`;
-        }
-        html += `<div class="rs-reason">💡 ${item.reason}</div>`;
-        
-        card.innerHTML = html;
-        reviewArea.appendChild(card);
-    });
-
-    document.getElementById('quizScreen').classList.add('hidden');
-    document.getElementById('resultScreen').classList.remove('hidden');
-    document.getElementById('finalScore').innerText = `${currentScore} / ${quizData.length}`;
-
-    saveScore(currentUser, currentScore, quizData.length);
-}
-
-function saveScore(name, score, total) {
-    let leaderboard = JSON.parse(localStorage.getItem('urduQuizRanks100')) || [];
-    leaderboard.push({ name: name, score: score, total: total, date: new Date().toLocaleDateString() });
-    leaderboard.sort((a, b) => b.score - a.score);
-    leaderboard = leaderboard.slice(0, 50);
-    localStorage.setItem('urduQuizRanks100', JSON.stringify(leaderboard));
-}
-
-function showRankScreen() {
-    const password = prompt("رینک لسٹ دیکھنے کے لیے پاس ورڈ درج کریں:");
-    if (password !== "@1234") {
-        alert("غلط پاس ورڈ!");
-        return;
-    }
-
-    const leaderboard = JSON.parse(localStorage.getItem('urduQuizRanks100')) || [];
-    const listDiv = document.getElementById('rankList');
-    listDiv.innerHTML = '';
-
-    if(leaderboard.length === 0) {
-        listDiv.innerHTML = '<p style="text-align:center;">ابھی کوئی ریکارڈ موجود نہیں ہے۔</p>';
-    } else {
-        leaderboard.forEach((entry, index) => {
-            let rankClass = index === 0 ? 'rank-1' : index === 1 ? 'rank-2' : index === 2 ? 'rank-3' : '';
-            let medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : (index + 1) + '.';
-            
-            const div = document.createElement('div');
-            div.className = `rank-item ${rankClass}`;
-            div.innerHTML = `
-                <span>${medal} ${entry.name}</span>
-                <span style="color:var(--accent);">${entry.score} / ${entry.total}</span>
-            `;
-            listDiv.appendChild(div);
-        });
-    }
-
-    document.getElementById('resultScreen').classList.add('hidden');
-    document.getElementById('rankScreen').classList.remove('hidden');
+  }
 }
 </script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue:#0ea5e9; --blue-d:#0284c7; --ink:#0f172a;
+    --paper:#f0f9ff; --card:#ffffff;
+    --green:#10b981; --red:#ef4444; --slate:#64748b;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #bae6fd 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, #e0f2fe 0%, transparent 55%),
+      linear-gradient(180deg,#f0f9ff 0%, #e0f2fe 40%, #f8fafc 100%);
+    color:var(--ink);
+    font-family:'Poppins','Noto Nastaliq Urdu',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,.9); }
+  .card { background: var(--card); border:1px solid #e0f2fe; border-radius:20px; }
+
+  #main-title{
+    font-size: 2.4rem; letter-spacing:-.5px;
+    background: linear-gradient(180deg,#38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(14,165,233,.25)); transition: transform .15s ease;
+  }
+  #main-title:hover{ transform: scale(1.02); }
+  @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
+
+  .btn-3d {
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
+    padding:.95rem 1.4rem; background:linear-gradient(180deg,#38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    box-shadow: 0 1px 0 #0284c7, 0 2px 0 #0369a1, 0 3px 0 #075985, 0 4px 0 #0c4a6e, 0 10px 20px rgba(14,165,233,.35);
+    transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    user-select:none; cursor:pointer; font-family: 'Poppins', sans-serif;
+  }
+  .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+  .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #0c4a6e, 0 2px 0 #0c4a6e, inset 0 1px 2px rgba(0,0,0,.18); }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
+
+  .btn-3d-light{
+    color:#0ea5e9; background:linear-gradient(180deg,#ffffff 0%, #e0f2fe 100%);
+    box-shadow: 0 1px 0 #bae6fd, 0 2px 0 #7dd3fc, 0 3px 0 #38bdf8, 0 4px 0 #0ea5e9, 0 8px 14px rgba(14,165,233,.18);
+    border:1px solid #bae6fd; text-shadow:none;
+  }
+  .btn-3d-green{
+    background: linear-gradient(180deg,#34d399 0%, #10b981 55%, #059669 100%);
+    box-shadow: 0 1px 0 #059669, 0 2px 0 #047857, 0 3px 0 #065f46, 0 4px 0 #064e3b, 0 10px 20px rgba(16,185,129,.35);
+  }
+
+  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e0f2fe; color:#334155; background:#f8fafc; cursor:pointer; font-family: 'Poppins', sans-serif; }
+  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7); border-color:#0ea5e9; box-shadow: 0 6px 16px rgba(14,165,233,.3); }
+
+  .question-card{
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border:1px solid #e0f2fe; border-radius: 22px;
+    box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(14,165,233,.06);
+    position:relative; overflow:hidden; animation: cardIn .35s ease both;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    text-align: right;
+  }
+  .question-card::before{
+    content:""; position:absolute; right:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7);
+    border-radius:0 22px 22px 0;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .qnum-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:2.6em; height:2.6em; padding:0 .6em;
+    background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7);
+    color:#fff; font-weight:800; font-size:.9rem; border-radius:14px;
+    margin-left:.6rem; vertical-align:middle; flex-shrink:0;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .qtext{ font-size:1.2rem; line-height:2.4; color:#0f172a; font-weight:600; }
+  @media(min-width:768px){ .qtext{ font-size:1.35rem; } }
+
+  .option-label{
+    position:relative; display:flex; align-items:flex-start; gap:.75rem;
+    padding:.9rem 1rem; border-radius:16px; cursor:pointer;
+    border:1.6px solid #f1f5f9; background:#ffffff; transition: all .16s ease;
+  }
+  .option-label:hover{ border-color:#7dd3fc; background:#f0f9ff; transform:translateY(-1px); }
+
+  .letter-box{
+    flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+    border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
+    background:linear-gradient(180deg,#ffffff,#f0f9ff); border:1.6px solid #bae6fd;
+    font-family: 'Poppins', sans-serif;
+  }
+  .option-radio{ display:none; }
+  .option-radio:checked + .option-label{ border-color:#0ea5e9; background: linear-gradient(180deg,#f0f9ff, #e0f2fe); }
+  .option-radio:checked + .option-label .letter-box{ background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7); border-color:#0ea5e9; color:#fff; }
+
+  .option-correct{ background: linear-gradient(180deg,#ecfdf5, #d1fae5) !important; border-color:#10b981 !important; }
+  .option-correct .letter-box{ background: linear-gradient(180deg,#34d399, #10b981 60%, #059669) !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong{ background: linear-gradient(180deg,#fef2f2, #fee2e2) !important; border-color:#ef4444 !important; }
+  .option-wrong .letter-box{ background: linear-gradient(180deg,#f87171, #ef4444 60%, #b91c1c) !important; color:#fff !important; border-color:#ef4444 !important; }
+
+  .hl{ background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-correct{ background:#d1fae5; color:#065f46; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-wrong{ background:#fee2e2; color:#991b1b; padding:1px 5px; border-radius:5px; font-weight:700; }
+
+  .badge-mark{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#0ea5e9; background:#e0f2fe; padding:3px 9px; border-radius:999px; margin-right:.5em; vertical-align:middle; border:1px solid #bae6fd; font-family: 'Poppins', sans-serif; }
+  .badge-correct{ background: linear-gradient(180deg,#34d399, #10b981); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; font-family: 'Poppins', sans-serif;}
+  .badge-wrong{ background: linear-gradient(180deg,#f87171, #ef4444); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; font-family: 'Poppins', sans-serif;}
+
+  .timer-pill{
+    background: linear-gradient(180deg,#ffffff,#f0f9ff); color:#0ea5e9; font-weight:800; font-size:1rem;
+    padding:.45rem 1rem; border-radius:12px; border:1px solid #bae6fd;
+    font-variant-numeric: tabular-nums; min-width:96px; text-align:center;
+    font-family: 'Poppins', sans-serif;
+  }
+  .timer-warn{ color:#ef4444; animation: pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
+
+  .progress-bar-outer{ height:6px; background:#e0f2fe; border-radius:999px; overflow:hidden; }
+  .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#38bdf8,#0ea5e9); border-radius:999px; transition: width .35s ease; }
+
+  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#e0f2fe; padding:3px 6px; border-radius:5px; word-break:break-all; }
+
+  .admin-row{ transition: background .12s ease; }
+  .admin-row:hover{ background:#f0f9ff; cursor:pointer; }
+
+  .modal-scroll::-webkit-scrollbar{ width:8px; }
+  .modal-scroll::-webkit-scrollbar-thumb{ background:#bae6fd; border-radius:8px; }
+
+  .pill-heading{ display:inline-flex; align-items:center; font-size:.78rem; font-weight:800; color:#0ea5e9; background:#e0f2fe; padding:5px 12px; border-radius:999px; font-family: 'Poppins', sans-serif; }
+
+  @media (max-width:640px){
+    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
+    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
+    .qtext{ font-size:1.05rem; }
+    #main-title{ font-size: 2rem; }
+  }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body class="pb-24">
+
+<!-- ========== HEADER ========== -->
+<div class="pt-8 pb-4 relative">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+    <div>
+      <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1 font-sans" dir="ltr">Studycare</div>
+      <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight font-sans" dir="ltr">
+        Urdu <span style="background:linear-gradient(180deg,#7dd3fc,#0ea5e9 60%,#0284c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Guess 2026</span>
+      </h1>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1 font-urdu">• 100 MCQs • 50 Minutes</p>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <div class="pill-heading">🔒 Forensic Mode</div>
+      <div class="pill-heading">📘 Class 12</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== START SCREEN ========== -->
+<div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
+  <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(14,165,233,.25)] font-urdu">
+    <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd); border:1px solid #7dd3fc;">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl">📝</div>
+        <div>
+          <h4 class="text-primary font-bold mb-1 font-sans">Instructions for Candidates / ہدایات</h4>
+          <ul class="text-sm space-y-1 text-slate-700 list-disc mr-4">
+            <li>کل سوالات: <b>100</b> | <b>وقت: 50 منٹ</b></li>
+            <li>ہر سوال کے چار آپشن ہیں، صحیح جواب منتخب کریں۔</li>
+            <li>غلط جواب پر کوئی منفی مارکنگ نہیں ہے۔</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <label class="block text-sm font-bold text-ink mb-2">آپ کا نام / Your Full Name</label>
+    <input type="text" id="username"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white font-sans"
+      placeholder="Enter your name to begin" dir="ltr">
+    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
+      <span class="text-xl">▶</span> Start Test
+    </button>
+  </div>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3 font-sans">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-sky-500 to-sky-700 flex items-center justify-center text-white font-black shadow-md">UR</div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-500 font-semibold">Urdu Guess 2026 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">Class 12 • 2027</div>
+        </div>
+      </div>
+      <div id="timer-display" class="timer-pill">50:00</div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-2">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+
+  <div class="text-center mt-10 mb-6 px-4">
+    <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
+      <span class="text-xl">✅</span> Submit Test
+    </button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10 font-urdu">
+    <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
+      <div class="pill-heading mb-3 font-sans">📊 آپ کا نتیجہ / Your Result</div>
+      <div class="flex justify-center flex-wrap gap-8 items-center mt-2 font-sans">
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 100</div></div>
+        <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
+        <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold font-sans">
+        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
+        <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
+        <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN SCREEN ========== -->
+<div class="hidden max-w-7xl mx-auto my-6 p-4 md:p-6" id="admin-screen">
+  <div class="card p-5 md:p-6 shadow-xl font-sans">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <div>
+        <div class="pill-heading mb-1">🔒 Forensic Admin</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." class="px-3 py-2 rounded-xl border border-slate-200 outline-none text-sm w-56 focus:border-primary">
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
+        <button class="btn-3d btn-3d-green text-sm py-2 px-4" onclick="exportToCSV()">⬇ CSV</button>
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="exitAdmin()">Exit</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-gradient-to-b from-sky-500 to-sky-700 text-white text-xs uppercase tracking-wider">
+          <tr><th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">✅</th><th class="p-3">❌</th><th class="p-3">Clicks</th><th class="p-3">Tabs</th><th class="p-3">Device</th></tr>
+        </thead>
+        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-slate-50 font-sans">
+      <h2 id="modal-title" class="text-lg font-extrabold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm font-sans"></div>
+  </div>
+</div>
+
+<!-- ========== MAIN SCRIPT ========== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== 100 URDU QUESTIONS ==================
+const quizData = [
+    { q: "غزل کی زبان کا لفظ ہے؟", options: ["فارسی", "اردو", "عربی", "ترکی"], correct: 2 },
+    { q: "اردو تنقید کا پانی کس نے کہا ہے؟", options: ["محسنین آزاد", "شمیم عثمانی", "مولانا حالی", "سید سلیمان ندوی"], correct: 2 },
+    { q: "مسلسل اور طویل نظم کو کیا کہتے ہیں؟", options: ["مثنوی", "رباعی", "نظم", "قصیدہ"], correct: 0 },
+    { q: "مرزا تقی میر کو کس صنف کا بادشاہ کہلاتے ہیں؟", options: ["قصیدہ", "مثنوی", "رباعی", "غزل"], correct: 3 },
+    { q: "تحریک آزادی میں کس ادیب کا اہم کردار ہے؟", options: ["شمیم عثمانی", "مولانا آزاد", "سر سید احمد خان", "اقبال"], correct: 1 },
+    { q: "جیلانی بانوی کی پیدائش کہاں ہوئی؟", options: ["گھوٹکی", "میرٹھ", "سہارنپور", "دلی"], correct: 2 },
+    { q: "شخص جاوید کی مصنف ہیں؟", options: ["شمیم عثمانی", "انشائیہ", "خاکہ", "افسانہ"], correct: 1 },
+    { q: "شفیع جاوید کا پہلا افسانہ کس رسالے میں شائع ہوا؟", options: ["ساقی", "مخزن", "اپنی", "شمع"], correct: 2 },
+    { q: "غبار خاطر کے خطوط کس جیل سے لکھے گئے؟", options: ["ہزاری باغ جیل", "باگی پور جیل", "قلعہ احمد نگر جیل", "تاج محل جیل"], correct: 2 },
+    { q: "رسالہ تہذیب الاخلاق کس نے جاری کیا؟", options: ["مولانا حالی", "مولوی عبدالحق", "محسنین آزاد", "سرسید احمد خان"], correct: 3 },
+    { q: "نظم 'ہم گئے' کس کی نظم ہے؟", options: ["جذبی", "فیض احمد فیض", "ن م راشد", "علی سردار جعفری"], correct: 3 },
+    { q: "علی سردار جعفری کی پیدائش کہاں ہوئی؟", options: ["گورکھپور", "الہ آباد", "دہلی", "لکھنؤ"], correct: 0 },
+    { q: "نظم 'سخی' کا مرکزی کردار کون ہے؟", options: ["انسان", "وقت", "کسان", "دنیا"], correct: 1 },
+    { q: "علی سردار جعفری کی وفات کب ہوئی؟", options: ["1998ء", "2000ء", "1999ء", "2001ء"], correct: 1 },
+    { q: "'برق کلیسا' کس کی نظم ہے؟", options: ["ن م راشد", "شبیر", "میراجی", "فراق گورکھپوری"], correct: 0 },
+    { q: "اکبر الہ آبادی کی شاعری کے عناصر؟", options: ["طنز و مزاح", "رومانی", "حقیقت نگاری", "تصوف"], correct: 0 },
+    { q: "'تضاد' عنصر سے کس قدر زیادہ کا تعلق؟", options: ["دونوں", "طنزیہ", "سنجیدہ", "رومانی"], correct: 0 },
+    { q: "'تضاد' عنصر کس طرح کی نظم ہے؟", options: ["طنزیہ", "رومانی", "سنجیدہ", "رومانی"], correct: 0 },
+    { q: "نصاب میں شامل نظم 'ہم نہیں جانتے' کا ترجمہ کس زبان سے؟", options: ["انگریزی", "جرمن", "بنگالی", "فرانسیسی"], correct: 2 },
+    { q: "غزل کا پہلا شعر جس میں دونوں مصرعے ہم قافیہ ہوتے ہیں کیا کہلاتا ہے؟", options: ["مقطع", "حسن مطلع", "ذیل مطلع", "مطلع"], correct: 3 },
+    { q: "مولانا آزاد پہلی بار کس عمر میں کالج سے صدر ہوئے؟", options: ["35 سال", "40 سال", "42 سال", "45 سال"], correct: 0 },
+    { q: "مولانا آزاد کس ملک میں پیدا ہوئے؟", options: ["ہندوستان", "پاکستان", "سعودی عرب", "بنگلہ دیش"], correct: 0 },
+    { q: "اردو کی پہلی خود نوشت کا نام بتائیں؟", options: ["اعمال نامہ", "کالا پانی", "انشائیہ", "آب حیات"], correct: 1 },
+    { q: "احسان دانش کی تجربہ کس صنف سے ہے؟", options: ["سوانح", "خود نوشت", "طنز", "مزاح"], correct: 1 },
+    { q: "غلط نامہ کا صیح ہے؟", options: ["افسانہ", "ناول", "ڈرامہ", "انشائیہ"], correct: 0 },
+    { q: "رجب علی بیگ سرور کہاں کے باشندے تھے؟", options: ["لکھنؤ", "الہ آباد", "علی گڑھ", "کاکوری"], correct: 0 },
+    { q: "فن آزاد کی معاشرت کس نے پیش کی ہے؟", options: ["لکھنؤ", "دہلی", "حیدرآباد", "عظیم آباد"], correct: 0 },
+    { q: "دبستان دہلی کے خالق کے دور میں مجموعہ کا نام کیا ہے؟", options: ["غبار خاطر", "نثر آزاد", "اردو، پنجابی", "محمد کاظم"], correct: 2 },
+    { q: "مرزا غالب کی وفات کب ہوئی؟", options: ["1867ء", "1870ء", "1869ء", "1866ء"], correct: 2 },
+    { q: "دبستان میں کس نظریاتی سردار جعفری کی ہے؟", options: ["میر انیس", "میر تقی میر", "مولانا حالی", "غالب"], correct: 2 },
+    { q: "خود غرض انسان کے والد کا کیا نام تھا؟", options: ["سید بدر الدین", "سید محمد", "سید علی", "سید مسعود"], correct: 1 },
+    { q: "سید سلیمان ندوی کا پہلا مضمون کس اخبار میں شائع ہوا؟", options: ["الہلال", "البلال", "البلاغ", "الہام"], correct: 2 },
+    { q: "سید سلیمان ندوی کس کے شاگرد تھے؟", options: ["حالی", "ابوالکلام آزاد", "شبلی نعمانی", "سرسید احمد خان"], correct: 2 },
+    { q: "مضمون 'انشائیہ کیوں ہے' کے مصنف کون ہیں؟", options: ["ڈاکٹر آغا", "پطرس بخاری", "فرحت اللہ بیگ", "رشید احمد صدیقی"], correct: 0 },
+    { q: "ڈاکٹر آغا کی پیدائش کب ہوئی؟", options: ["1925ء", "1921ء", "1924ء", "1929ء"], correct: 1 },
+    { q: "یعقوب اور یوسف میں کیا نسبت ہے؟", options: ["بھائی", "رشتہ داری", "استاد شاگرد", "باپ بیٹا"], correct: 0 },
+    { q: "'ہجرت' کیا ہے؟", options: ["ناول", "افسانہ", "ڈرامہ", "انشائیہ"], correct: 1 },
+    { q: "احمد جمال پاشا کے والد کا کیا نام تھا؟", options: ["کرامت حسین", "شجاعت حسین", "صداقت حسین", "رفاقت حسین"], correct: 0 },
+    { q: "فورٹ ولیم کالج کہاں قائم کیا گیا تھا؟", options: ["حیدرآباد", "دہلی", "لاہور", "کلکتہ"], correct: 3 },
+    { q: "دبستان دہلی کے کس نے کتاب منصوب ہے؟", options: ["قصہ چہار درویش", "فنون لطیفہ", "باغ و بہار", "آرائش محفل"], correct: 3 },
+    { q: "'مرزاتو شہ' کے کیا ہیں؟", options: ["میر", "شعرا", "غالب", "مشتاق"], correct: 1 },
+    { q: "'ہم چراغوں کے لینے' پہنچ کے کا مطلب؟", options: ["ہاتھ", "مہر", "سوا", "درد"], correct: 0 },
+    { q: "درج ذیل میں کون سا لفظ مذکر ہے؟", options: ["اذان", "بیدق", "باغ", "افواہ"], correct: 2 },
+    { q: "درج ذیل میں کون سا لفظ مونث ہے؟", options: ["بازار", "اظہار", "اشارہ", "پتھر"], correct: 2 },
+    { q: "درج ذیل میں 'آدم آدم' کون ہے؟", options: ["دستانہ", "کتب خانہ", "چوکھٹ", "خوبصورت"], correct: 1 },
+    { q: "درج ذیل میں کون سا محاورہ ہے؟", options: ["ٹخنہ", "پہاڑ", "آری", "دنیا"], correct: 0 },
+    { q: "وہ جملہ جو کسی خیالی یا فرضی بات پر دال ہو تو اسے کیا کہتے ہیں؟", options: ["خطاب", "لقب", "فعل", "کیتھ"], correct: 2 },
+    { q: "'ذات' کی ضد کیا ہوگی؟", options: ["عزت", "وفا", "جفا", "عظمت"], correct: 0 },
+    { q: "'ناک میں دم کرنا' کا مطلب کیا ہے؟", options: ["ناک میں دوا ڈالنا", "تنگ کرنا", "پردہ ہونا", "پریشان کرنا"], correct: 1 },
+    { q: "'شوق' کا مترادف کیا ہوگا؟", options: ["ذوق", "خوف", "شائق", "لطف"], correct: 0 },
+    { q: "'حسرت بیان' کیا ہے؟", options: ["مشوی", "رباعی", "ناول", "قصیدہ"], correct: 1 },
+    { q: "نظام جدید کے ارتقاء میں کس انجمن کی تاریخی اہمیت ہے؟", options: ["انجمن پنجاب", "ادبی انجمن", "انجمن حمایت اسلام", "انجمن ترقی اردو"], correct: 2 },
+    { q: "درج ذیل شعراء میں سے کس کا تعلق علوم سے رہا ہے؟", options: ["شاد عظیم آبادی", "غالب", "اقبال", "ساحر لدھیانوی"], correct: 1 },
+    { q: "گرائمر کا تعلق کس فن سے ہے؟", options: ["غزل", "مرثیہ", "رباعی", "قصیدہ"], correct: 0 },
+    { q: "امن پسندوں کے ہمدردی کے شاعر کون ہیں؟", options: ["ولی دکنی", "سودا", "شبیر", "فیض احمد فیض"], correct: 1 },
+    { q: "رات کی پیدائش کہاں ہوئی؟", options: ["لکھنؤ", "مرشد آباد", "گیا", "عظیم آباد"], correct: 0 },
+    { q: "'زلف' کے معنی کیا ہے؟", options: ["درد", "ولی دکنی", "لاوخی", "گھنگھور"], correct: 3 },
+    { q: "ولی کی تاریخ وفات کیا ہے؟", options: ["1700ء", "1720ء", "1725ء", "کوئی نہیں"], correct: 0 },
+    { q: "مزار کا حال کس باغ میں ہے؟", options: ["آگرہ", "بھنڈی", "راجی", "کوئی نہیں"], correct: 0 },
+    { q: "دبستان دہلی کے سب سے بڑے غزل گو شاعر کون ہیں؟", options: ["ولی دکنی", "نواسی", "قلق شبشاہ", "اینشاشامی"], correct: 0 },
+    { q: "میر کی زبان مختصر بیان کی؟", options: ["انوں", "مان", "انشاء", "سادہ"], correct: 3 },
+    { q: "اردو کی پہلی ادبی داستان کی شناخت کریں:", options: ["قصہ مہر و ماہ", "سس رک", "باغ و بہار", "داستان امیر حمزہ"], correct: 0 },
+    { q: "داستان 'باغ و بہار' کے مصنف کون ہیں؟", options: ["ولی دکنی", "میر امن", "ملاجی", "دین محمد"], correct: 1 },
+    { q: "اردو میں مختصر افسانے کی صنف کہاں سے آئی؟", options: ["عربی سے", "فارسی سے", "مغرب سے", "یونان سے"], correct: 2 },
+    { q: "نیو کلاسیکل دور کا نام بتائیں؟", options: ["ارشد گھگی", "شعوری", "ہری گھگی", "فضل دین"], correct: 1 },
+    { q: "مختصر افسانہ کی روایت کب شروع ہوئی؟", options: ["پہلے اردو", "بی بی", "سعادت حسن منٹو", "سجاد حیدر یلدرم"], correct: 0 },
+    { q: "قتیل شفائی کی اکثر نظمیں کس پر مبنی ہیں؟", options: ["1935ء", "1937ء", "1934ء", "1940ء"], correct: 0 },
+    { q: "سعادت حسن منٹو کی وفات کب ہوئی؟", options: ["1955ء", "1957ء", "1956ء", "1954ء"], correct: 0 },
+    { q: "'پراس' کس کا افسانہ ہے؟", options: ["غلام عباس", "شوکت صدیقی", "عصمت چغتائی", "شائع ہادی"], correct: 2 },
+    { q: "'پراس' کیا ہے؟", options: ["ناول", "ڈرامہ", "افسانہ", "مشوی"], correct: 2 },
+    { q: "مادری زبان کون سی ہے؟", options: ["کنڑ", "اودھ", "دلی", "کاکا تے"], correct: 0 },
+    { q: "مادر علمی کا مکمل نام کیا ہے؟", options: ["امراؤ جان", "انورا جان", "اسرا جان", "الہی بخش"], correct: 0 },
+    { q: "جوش کی خود نوشت کا نام کیا ہے؟", options: ["دوحاب", "یادوں کی بارات", "شعلہ نوا", "قفس"], correct: 1 },
+    { q: "درج ذیل میں سے کون سی تحریر افسانہ ہے؟", options: ["آوازہ", "کالا الہاب", "خواب", "گمشدہ اور خواب"], correct: 3 },
+    { q: "میر بند کی وفات کب ہوئی؟", options: ["1870ء", "1872ء", "1873ء", "1874ء"], correct: 3 },
+    { q: "مرثیہ کے لیے پہلی بار کس نے اہمیت اختیار کی؟", options: ["میر تقی میر", "انیس", "سودا", "دبیر"], correct: 0 },
+    { q: "مرثیہ 'نور سحر' کب لکھی گئی؟", options: ["1503ء", "1504ء", "1505ء", "1503ء"], correct: 0 },
+    { q: "عطا کاکوی کی کون سی نظم نصاب میں شامل ہے؟", options: ["قلم اردو", "غم راشد", "غم راشد", "غم راشد"], correct: 0 },
+    { q: "درج ذیل میں سے الطاف حسین حالی کی تصنیف کون ہے؟", options: ["اردو ادب کی تاریخ", "ترقی پسند شاعری", "نیا ادب", "مقدمہ شعر و شاعری"], correct: 3 },
+    { q: "اکبر الہ آبادی کو 'خان بہادر' کے خطاب سے کب نوازا گیا؟", options: ["1895ء", "1898ء", "1897ء", "1896ء"], correct: 1 },
+    { q: "درج ذیل میں سے کون مشہور شاعر ہیں؟", options: ["نظیری", "آتش", "فائز", "ذوق"], correct: 0 },
+    { q: "'ساقی نامہ' کس شاعر نے لکھا ہے؟", options: ["قلی ہدایتی", "میر تقی میر", "ساحر لدھیانوی", "سردار جعفری"], correct: 1 },
+    { q: "گرائمر کا تعلق کس صنف شاعری سے ہے؟", options: ["غزل", "قصیدہ", "مرثیہ", "رباعی"], correct: 1 },
+    { q: "ایسی نظم کو کیا کہتے ہیں جس میں کسی کی تعریف بیان کی جاتی ہے؟", options: ["قطعہ", "مرثیہ", "مشوی", "قصیدہ"], correct: 3 },
+    { q: "سودا کس حیثیت سے مشہور ہیں؟", options: ["مرثیہ گو", "غزل گو", "رباعی گو", "قصیدہ گو"], correct: 3 },
+    { q: "ڈپٹی نذیر احمد کی مشہور شخصیت کے استاد کون تھے؟", options: ["عظیم بیگ", "عبداللہ بیگ", "مولوی عبداللہ", "فرحت اللہ بیگ"], correct: 2 },
+    { q: "ڈپٹی نذیر احمد کی کہانی کا تعلق کس صنف ادب سے ہے؟", options: ["افسانہ", "ناول", "ڈرامہ", "انشائیہ"], correct: 0 },
+    { q: "اردو کا پہلا ناول نگار کون ہے؟", options: ["مولوی ذکاء اللہ", "مولوی عبدالحق", "فرحت اللہ بیگ", "مولوی عبدالصمد"], correct: 0 },
+    { q: "ڈپٹی نذیر احمد کی کہانیوں کی شکل میں کس نے پیش کیا؟", options: ["پہلے چند", "حالی", "خواجہ حسن نظامی", "ڈپٹی نذیر احمد"], correct: 0 },
+    { q: "'معصوم فرشتے' اردو کے کس شاعر کا افسانہ ہے؟", options: ["خواجہ حسن نظامی", "سرسید احمد خان", "ترن تار سہار", "رشید احمد صدیقی"], correct: 0 },
+    { q: "'ماضی کی مثال' کے:", options: ["ماضی کی مثال", "کامیا", "کامیا", "کہتا ہے"], correct: 0 },
+    { q: "ان میں صنف کون ہے؟", options: ["حرکت", "محرک", "جہالت", "کوئی نہیں"], correct: 0 },
+    { q: "طنز کی ضد کیا ہوگی؟", options: ["جامل", "جھل", "جہلا", "سنجیدگی"], correct: 3 },
+    { q: "حسن کا مترادف کیا ہوگا؟", options: ["جمال", "کمال", "جھیل", "خوبصورت"], correct: 3 },
+    { q: "درج ذیل میں اسم نکرہ کون ہے؟", options: ["قلم", "قائد", "مقول", "کوئی نہیں"], correct: 0 },
+    { q: "ان میں سے مذکر کی شناخت کیجیے:", options: ["تعلیم", "خوشبو", "بدبو", "اخبار"], correct: 0 },
+    { q: "درج ذیل میں سے مونث کی شناخت کیجیے:", options: ["قلم", "آبرو", "اثر", "کاغذ"], correct: 1 },
+    { q: "'تم کہاں جا رہے ہو؟' یہ کس طرح کا جملہ ہے؟", options: ["استفہامیہ", "خبریہ", "امریہ", "فجائیہ"], correct: 0 },
+    { q: "امانت کا مترادف کیا ہوگا؟", options: ["وکالت", "دیانت", "کرامت", "خیانت"], correct: 1 },
+    { q: "درج ذیل میں اسم نکرہ کون ہے؟", options: ["گنگا", "آری", "تاج محل", "پتہ"], correct: 0 }
+];
+
+// Map correct index to A, B, C, D
+const questions = quizData.map((item, index) => {
+    return {
+        q: item.q,
+        o: item.options,
+        a: LETTERS[item.correct]
+    };
+});
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let questionFirstSeen = {};
+let timeLeft=50*60; // 50 minutes
+let timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all';
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_urdu_guess_2026');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'urdu_guess_2026_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+const titleEl = document.getElementById('main-title');
+if (titleEl) {
+  titleEl.addEventListener('click', () => {
+    window.tc++;
+    if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 2000);
+    titleEl.style.transform = 'scale(0.96)';
+    setTimeout(() => { titleEl.style.transform = 'scale(1)'; }, 120);
+    if (window.tc >= 5) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+  });
+}
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label">
+          <span class="letter-box">${LETTERS[i]}</span>
+          <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="question-card p-4 md:p-6 mb-4 pr-5 md:pr-7" data-qindex="${index}">
+        <div class="flex items-start mb-4">
+          <span class="qnum-badge">${index+1}</span>
+          <div class="qtext flex-1 min-w-0">${fmtQuestion(q.q)}</div>
+        </div>
+        <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  if(!questionFirstSeen[qi]) questionFirstSeen[qi]=Math.floor((Date.now()-startTime)/1000);
+  const timeSpent=Math.floor((Date.now()-startTime)/1000);
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+};
+
+window.updateProgress=function(){
+  const done = userAnswers.filter(a => a !== null).length;
+  const el = document.getElementById('progress');
+  if(el) el.innerText = `(${done}/${TOTAL})`;
+  const bar = document.getElementById('progress-bar');
+  if(bar) bar.style.width = ((done/TOTAL)*100).toFixed(1) + '%';
+};
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true); return; }
+    timeLeft--; const h=Math.floor(timeLeft/3600), m=Math.floor((timeLeft%3600)/60), s=timeLeft%60;
+    display.innerText = `${h}:${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+    if(timeLeft<=300) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true);
+};
+
+window.submitQuiz=function(force){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  if(scoreDisp){
+    scoreDisp.classList.remove('hidden');
+    document.getElementById('inline-score').innerText=score;
+    document.getElementById('inline-percentage').innerText=percentage+'%';
+    document.getElementById('inline-correct').innerText=`✅ ${correct} Correct`;
+    document.getElementById('inline-wrong').innerText=`❌ ${wrong} Wrong`;
+    document.getElementById('inline-left').innerText=`⚪ ${skipped} Skipped`;
+  }
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); 
+    if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto mr-2'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto mr-2'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; }
+  setTimeout(()=>{ if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  
+  const resultsRef=window.firebaseRef(window.firebaseDB,'urdu_guess_2026_results');
+  window.firebasePush(resultsRef,{ 
+    name:userName,
+    event:"Test Submitted",
+    score,
+    correct,
+    wrong,
+    unattempted:skipped,
+    timeTaken:tTaken,
+    totalClicks,
+    ip:userIP,
+    ipSource,
+    location:userLocation, 
+    deviceModel:deviceDetails.model||'Unknown', 
+    deviceDetails, 
+    behavioralData, 
+    timestamp:new Date().toLocaleString(), 
+    ts:Date.now(), 
+    answers:userAnswers,
+    clickHistory,
+    questionFirstSeen
+  }).catch(e=>console.error(e));
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.exitAdmin=function(){ document.getElementById('admin-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'urdu_guess_2026_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._fbKey=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); if (data.length === 0) { tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No matching records.</td></tr>'; return; }
+  let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.findIndex(x => x._fbKey === d._fbKey);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="admin-row border-b border-slate-100" data-idx="${originalIndex}" onclick="openUserModalFromRow(this)">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.openUserModalFromRow=function(rowEl){ const idx=parseInt(rowEl.dataset.idx,10); if(isNaN(idx)||idx<0) return; window.openUserModal(idx); };
+window.filterAdminData=function(){ const query=(document.getElementById('admin-search').value||'').toLowerCase().trim(); if(!query){ renderAdminTable(globalAdminData); return; } const filtered=globalAdminData.filter(d=>(d.name&&String(d.name).toLowerCase().includes(query))||(d.ip&&String(d.ip).toLowerCase().includes(query))||(d.deviceModel&&String(d.deviceModel).toLowerCase().includes(query))||(d.deviceDetails&&d.deviceDetails.model&&String(d.deviceDetails.model).toLowerCase().includes(query))); renderAdminTable(filtered); };
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+function detectDoubt(ch) {
+  if (!ch || ch.length === 0) return { level: 'None', changes: 0, timeSpent: 0, sequence: '-' };
+  const changes = ch.length - 1;
+  const firstTime = ch[0].time;
+  const lastTime = ch[ch.length - 1].time;
+  const timeSpent = lastTime - firstTime;
+  let level = 'Low';
+  if (changes >= 3 || timeSpent > 60) level = 'High';
+  else if (changes >= 2 || timeSpent > 30) level = 'Medium';
+  else if (changes === 0 && timeSpent < 10) level = 'Instant';
+  const sequence = ch.map(c => (typeof c === 'object' ? c.opt : c)).join(' → ');
+  return { level, changes, timeSpent, sequence };
+}
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  
+  let answersArr = Array.isArray(user.answers) ? user.answers : (user.answers ? Object.values(user.answers) : []);
+  let clickHist = user.clickHistory || {};
+  let qFirstSeen = user.questionFirstSeen || {};
+  
+  let correctList=[],wrongList=[],doubtList=[],highConfusionCount=0;
+  let questionsData=[];
+  
+  if(user.event==='Test Submitted' && answersArr.length > 0){
+    answersArr.slice(0, questions.length).forEach((ans, i) => {
+      const q=questions[i]; if(!q) return; 
+      const qNum=i+1;
+      const ch = clickHist[i] || clickHist[String(i)] || [];
+      const doubt = detectDoubt(ch);
+      let status='skipped'; 
+      if(ans===q.a){ correctList.push(qNum); status='correct'; } 
+      else if(ans){ wrongList.push(qNum); status='wrong'; }
+      if (doubt.level === 'High') { doubtList.push(qNum); highConfusionCount++; }
+      questionsData.push({q,ans,qNum,status,ch,doubt,firstSeen:qFirstSeen[i]??null}); 
+    });
+  }
+
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  const accuracy = questionsData.length ? ((correctList.length / questionsData.length) * 100).toFixed(1) : 0;
+
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Doubt</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-green-50 p-3 rounded-xl border border-green-200 text-center"><div class="text-xs text-green-600 font-bold mb-1">✅ Sahi</div><div class="text-2xl font-black text-green-700">${correctList.length}</div></div>
+      <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">❌ Galat</div><div class="text-2xl font-black text-red-700">${wrongList.length}</div></div>
+      <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-center"><div class="text-xs text-gray-600 font-bold mb-1">⚪ Left</div><div class="text-2xl font-black text-gray-700">${questionsData.length - correctList.length - wrongList.length}</div></div>
+      <div class="bg-primary/10 p-3 rounded-xl border border-primary/30 text-center"><div class="text-xs text-primary font-bold mb-1">🎯 Accuracy</div><div class="text-2xl font-black text-primary">${accuracy}%</div></div>
+    </div>`;
+    if (doubtList.length > 0) {
+      html += `
+        <div class="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300">
+          <h4 class="font-bold text-yellow-800 mb-2">⚠️ Doubt Analysis (${doubtList.length} questions)</h4>
+          <p class="text-sm text-yellow-700 mb-2">In questions pe 3+ option changes ya 60s+ laga — weak areas:</p>
+          <div class="flex flex-wrap gap-1">${doubtList.map(n => `<span class="bg-yellow-200 text-yellow-900 px-2 py-1 rounded text-xs font-bold">Q${n}</span>`).join('')}</div>
+        </div>`;
+    }
+    html+=`
+    <div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+          <button onclick="setModalFilter('doubt')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='doubt'?'bg-yellow-500 text-white border-yellow-500':'bg-yellow-50 text-yellow-700 border-transparent'}">Doubt (${doubtList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container" dir="rtl"></div>
+    </div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  else if(currentModalFilter==='doubt') filteredData=allData.filter(d=>d.doubt.level==='High');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch,doubt,firstSeen}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+    
+    const doubtColor = doubt.level === 'High' ? 'bg-red-100 text-red-800' : doubt.level === 'Medium' ? 'bg-orange-100 text-orange-800' : doubt.level === 'Instant' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800';
+    let clickTraceStr='—';
+    if(ch.length){ clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    
+    html+=`<div class="p-4 rounded-xl border-r-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2 font-urdu">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">${fmtQuestion(q.q)} <span class="qnum-badge mr-2 ml-0">${qNum}</span></div><div class="flex flex-col items-end gap-1 flex-shrink-0 font-sans">${statusBadge}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>آپ کا جواب:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">نہیں دیا</span>'}</div>
+        <div class="text-gray-600"><b>صحیح جواب:</b> <span class="hl-correct">${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col gap-2 font-sans">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="px-2 py-0.5 rounded font-bold ${doubtColor}">🎯 Doubt: ${doubt.level}</span>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🔄 ${doubt.changes} changes</span>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">⏱️ ${doubt.timeSpent}s on question</span>
+          ${firstSeen!==null?`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🕐 first seen @ ${firstSeen}s</span>`:''}
+        </div>
+        <div class="text-[11px] text-gray-500"><b>Click Trace:</b> ${clickTraceStr}</div>
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,RightClicks,CopyAttempts,Time,IP,Location,Device,CanvasHash\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const rc=row.behavioralData?row.behavioralData.rightClicks:0; const ca=row.behavioralData?row.behavioralData.copyAttempts:0; const canvas=row.deviceDetails?row.deviceDetails.canvasHash:'-'; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${rc},${ca},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","urdu_guess_2026_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
 </body>
-</html>
+    </html>
